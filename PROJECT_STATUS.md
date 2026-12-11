@@ -13,7 +13,7 @@
 | 5. 16 題教學內容與互動工具 | ✅ 完成 |
 | 6. 作業中心、Notebook 匯出入、教師模式 | ✅ 完成 |
 | 7. Python／數學／排序／錯誤診斷教室 | ✅ 完成 |
-| 8. 測試、建置、部署設定、文件 | ✅ 完成（已確認可公開，GitHub Pages **尚未部署**，等待 Push） |
+| 8. 測試、建置、部署設定、文件 | ✅ 完成（已部署到 GitHub Pages） |
 
 ## 驗證摘要（實際執行，詳見 docs/TEST_RESULTS.md）
 
@@ -32,7 +32,7 @@
 
 | 項目 | 說明 |
 |---|---|
-| GitHub Pages 公開部署 | 老師已於 2026-12-11 確認可以公開。專案已建立 Git 儲存庫與第一個 commit（`main` 分支），等待老師用 GitHub Desktop Push；`deploy.yml` 尚未在 GitHub 實際執行過 |
+| GitHub Pages 公開部署 | ✅ 2026-12-11 已部署：<https://chancee77.github.io/python-code-lab/>。GitHub Actions 上所有檢查（型態、CPython、Vitest、nbformat）通過；正式網址上第 01 題實際判題 Accepted 8 / 8 |
 | 授權條款 | 程式碼與教材的授權（LICENSE）尚未決定 |
 | 其他瀏覽器實測 | 只在 Chromium 測試；Safari、Firefox、手機實機未測 |
 | Jupyter／Colab 實際開啟 | 只用 nbformat 驗證格式 |

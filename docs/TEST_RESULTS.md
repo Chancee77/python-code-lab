@@ -193,11 +193,14 @@ lesson16/solution.py              8/8 OK
 | 手機版面（375 px） | ✅ 通過 | 16 題互動工具與主要頁面沒有水平溢出 |
 | 自架 Pyodide（學校內網） | ✅ 通過 | 以 `VITE_PYODIDE_BASE=./pyodide/` 建置，確認程式指向本站 `./pyodide/`，並成功執行 Python |
 
-## 6. 尚未實際測試的項目（不列為已通過）
+## 6. GitHub Pages 正式網站
+
+2026-12-11 部署到 <https://chancee77.github.io/python-code-lab/>。第一次執行因 Pages 尚未啟用而在「Configure Pages」失敗（之前的檢查全部通過），啟用後重新執行成功。正式網址上開啟第 01 題並提交判題：Accepted 8 / 8。
+
+## 7. 尚未實際測試的項目（不列為已通過）
 
 | 項目 | 原因 |
 |---|---|
-| GitHub Pages 正式部署 | 老師已確認可公開，但專案尚未 Push 到 GitHub，`deploy.yml` 尚未實際執行 |
 | Safari、Firefox、手機實機瀏覽器 | 只在 Chromium 測試 |
 | 在 Jupyter／Google Colab 實際開啟匯出的 .ipynb | 只用官方 nbformat 套件驗證格式 |
 | Google Classroom 上傳 | 網站不提供上傳功能，由學生自行操作 |

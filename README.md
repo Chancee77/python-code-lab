@@ -1,5 +1,7 @@
 # Python Code Lab 2.0
 
+正式網站：<https://chancee77.github.io/python-code-lab/>
+
 給高中程式初學者的 Python 互動教學網站（繁體中文）。16 道題目從巢狀迴圈、字串、函數與數學、串列、集合字典，一路到多條件排序；每一題都有白話拆解、手動解題活動、流程圖、逐行講解、**真正的 Python 逐行執行視覺化**、常見錯誤實際比較、觀念測驗、自動判題，以及可繳交到 Google Classroom 的 Jupyter Notebook（.ipynb）匯出。
 
 - 純靜態網站，可部署在 GitHub Pages 或任何網頁空間，不需要後端或資料庫。
