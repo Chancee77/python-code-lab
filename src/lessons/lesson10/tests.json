@@ -1,0 +1,58 @@
+[
+ {
+  "name": "原始範例",
+  "input": "6 60 85 40 60 92 59 60\n",
+  "expected": "4 2\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "邊界：全部等於門檻",
+  "input": "3 60 60 60 60\n",
+  "expected": "3 0\n",
+  "note": "等於門檻算達標",
+  "hidden": false
+ },
+ {
+  "name": "全部不及格",
+  "input": "3 10 20 30 50\n",
+  "expected": "0 3\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "門檻 0",
+  "input": "4 0 0 100 50 0\n",
+  "expected": "4 0\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "門檻 100",
+  "input": "4 100 99 100 0 100\n",
+  "expected": "2 2\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "一個人",
+  "input": "1 59 60\n",
+  "expected": "0 1\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "最大 N=20",
+  "input": "20 63 45 18 83 85 96 9 38 33 100 45 37 6 44 33 96 37 93 22 90 70\n",
+  "expected": "7 13\n",
+  "note": "",
+  "hidden": true
+ },
+ {
+  "name": "門檻與 N 相同數字",
+  "input": "5 5 4 6 5 3 5\n",
+  "expected": "3 2\n",
+  "note": "最後一個才是門檻",
+  "hidden": true
+ }
+]

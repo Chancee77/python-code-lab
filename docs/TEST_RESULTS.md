@@ -1,0 +1,205 @@
+# 測試結果（實際執行紀錄）
+
+執行日期：2026-12-11。環境：macOS、Node.js v22.16.0、Python 3.13.2、Vitest 5.1.2、Pyodide 0.26.4（Node 版，與瀏覽器相同版本）、nbformat 5.11.1。
+
+以下內容是指令的實際輸出（只去掉 ANSI 色碼），沒有手動修改。
+
+## 1. TypeScript 型態檢查：`npm run typecheck`
+
+結果：通過（沒有任何錯誤輸出）。
+
+## 2. 單元測試：`npm test`
+
+```text
+ RUN  v5.1.2 <專案資料夾>
+ ✓ tests/judgeCompare.test.ts > judge compare（與 scripts/judge_compare.py 相同規則） > strict：只忽略最後的換行 1ms
+ ✓ tests/judgeCompare.test.ts > judge compare（與 scripts/judge_compare.py 相同規則） > lines：忽略行尾空白與最後空行，但行內空白要相同 0ms
+ ✓ tests/judgeCompare.test.ts > judge compare（與 scripts/judge_compare.py 相同規則） > firstDiff 指出第一個不同的行與欄 1ms
+ ✓ tests/judgeCompare.test.ts > judge compare（與 scripts/judge_compare.py 相同規則） > visibleWhitespace 0ms
+ ✓ tests/judgeCompare.test.ts > judge compare（與 scripts/judge_compare.py 相同規則） > verdictOf 對應六種結果 0ms
+ ✓ tests/diagnose.test.ts > 規則式錯誤診斷 > SyntaxError 缺冒號 1ms
+ ✓ tests/diagnose.test.ts > 規則式錯誤診斷 > NameError 指出名稱 0ms
+ ✓ tests/diagnose.test.ts > 規則式錯誤診斷 > EOFError 提示同一行輸入 0ms
+ ✓ tests/diagnose.test.ts > 規則式錯誤診斷 > TypeError 字串加整數 1ms
+ ✓ tests/diagnose.test.ts > 規則式錯誤診斷 > 每一種常見錯誤至少有一句說明 0ms
+ ✓ tests/notebook.test.ts > Notebook 匯出（15 個情境） > 1. 單題、已作答：只含學生程式 5ms
+ ✓ tests/notebook.test.ts > Notebook 匯出（15 個情境） > 2. 未作答 → 空白程式儲存格（不插入教師答案） 31ms
+ ✓ tests/notebook.test.ts > Notebook 匯出（15 個情境） > 3. 預設作業 Q13～16，每題 25 分，總分 100 1ms
+ ✓ tests/notebook.test.ts > Notebook 匯出（15 個情境） > 4. cell id 全部唯一，且符合 nbformat 規則 1ms
+ ✓ tests/notebook.test.ts > Notebook 匯出（15 個情境） > 5. 空白作業不含任何作答與個資 1ms
+ ✓ tests/notebook.test.ts > Notebook 匯出（15 個情境） > 6. 輸出：程式修改後的過期輸出不匯出 1ms
+ ✓ tests/notebook.test.ts > Notebook 匯出（15 個情境） > 7. 執行錯誤輸出為 error 型別 0ms
+ ✓ tests/notebook.test.ts > Notebook 匯出（15 個情境） > 8. 不勾選學習紀錄就沒有 record 儲存格 0ms
+ ✓ tests/notebook.test.ts > Notebook 匯出（15 個情境） > 9. 學習紀錄包含判題、提示與反思 1ms
+ ✓ tests/notebook.test.ts > Notebook 匯出（15 個情境） > 10. 多行程式與特殊字元保持原樣 0ms
+ ✓ tests/notebook.test.ts > Notebook 匯出（15 個情境） > 11. 檔名：班級_座號_姓名_作業名稱，保留座號前導零並移除非法字元 0ms
+ ✓ tests/notebook.test.ts > Notebook 匯出（15 個情境） > 12. 教師詳解版與學生作業明確區分 2ms
+ ✓ tests/notebook.test.ts > Notebook 匯出（15 個情境） > 13. 匯入：本站 Notebook 依 metadata 自動對應題號 0ms
+ ✓ tests/notebook.test.ts > Notebook 匯出（15 個情境） > 14. 匯入：一般 Notebook 只給「建議」，不自動對應，也不讀取輸出 0ms
+ ✓ tests/notebook.test.ts > Notebook 匯出（15 個情境） > 15. 匯入：拒絕損壞、非 nbformat 4 與過大的檔案 0ms
+ ✓ tests/lessons.test.ts > 16 題教材結構 > 共 16 題，題號 01～16 1ms
+ ✓ tests/lessons.test.ts > 16 題教材結構 > 第 01 題 斜紋磁磚 31ms
+ ✓ tests/lessons.test.ts > 16 題教材結構 > 第 02 題 長方形乘法表 6ms
+ ✓ tests/lessons.test.ts > 16 題教材結構 > 第 03 題 雙位數計算器 4ms
+ ✓ tests/lessons.test.ts > 16 題教材結構 > 第 04 題 電子顯示器 3ms
+ ✓ tests/lessons.test.ts > 16 題教材結構 > 第 05 題 空間兩點距離 4ms
+ ✓ tests/lessons.test.ts > 16 題教材結構 > 第 06 題 巨大數字的十進位位數 5ms
+ ✓ tests/lessons.test.ts > 16 題教材結構 > 第 07 題 二進位儲存空間 3ms
+ ✓ tests/lessons.test.ts > 16 題教材結構 > 第 08 題 倒序出貨 3ms
+ ✓ tests/lessons.test.ts > 16 題教材結構 > 第 09 題 最低溫紀錄 3ms
+ ✓ tests/lessons.test.ts > 16 題教材結構 > 第 10 題 成績分類 2ms
+ ✓ tests/lessons.test.ts > 16 題教材結構 > 第 11 題 未繳交設備清單 2ms
+ ✓ tests/lessons.test.ts > 16 題教材結構 > 第 12 題 最熱門商品 1ms
+ ✓ tests/lessons.test.ts > 16 題教材結構 > 第 13 題 熱門點播 2ms
+ ✓ tests/lessons.test.ts > 16 題教材結構 > 第 14 題 富比士富豪榜 2ms
+ ✓ tests/lessons.test.ts > 16 題教材結構 > 第 15 題 辛德勒的名單 3ms
+ ✓ tests/lessons.test.ts > 16 題教材結構 > 第 16 題 指考分發 5ms
+ ✓ tests/lessons.test.ts > 16 題教材結構 > Q13 測資沒有最高次數並列；Q16 沒有總分與數學皆相同；Q15 沒有混合大小寫歧義 1ms
+ ✓ tests/visualizations.test.ts > 排序演算法步驟產生器 > bubble 最後一步為正確排序（遞增、遞減） 1ms
+ ✓ tests/visualizations.test.ts > 排序演算法步驟產生器 > selection 最後一步為正確排序（遞增、遞減） 0ms
+ ✓ tests/visualizations.test.ts > 排序演算法步驟產生器 > insertion 最後一步為正確排序（遞增、遞減） 0ms
+ ✓ tests/visualizations.test.ts > 排序演算法步驟產生器 > 泡沫排序在已排序資料提早結束；選擇排序比較次數固定 0ms
+ ✓ tests/visualizations.test.ts > 排序演算法步驟產生器 > 插入排序是穩定的 0ms
+ ✓ tests/visualizations.test.ts > 各題視覺化的計算與官方測資一致 > 01 斜紋磁磚 0ms
+ ✓ tests/visualizations.test.ts > 各題視覺化的計算與官方測資一致 > 02 乘法表 0ms
+ ✓ tests/visualizations.test.ts > 各題視覺化的計算與官方測資一致 > 03 計算器 0ms
+ ✓ tests/visualizations.test.ts > 各題視覺化的計算與官方測資一致 > 04 顯示器 0ms
+ ✓ tests/visualizations.test.ts > 各題視覺化的計算與官方測資一致 > 05 距離 0ms
+ ✓ tests/visualizations.test.ts > 各題視覺化的計算與官方測資一致 > 06 位數：BigInt 與官方測資一致 0ms
+ ✓ tests/visualizations.test.ts > 各題視覺化的計算與官方測資一致 > 07 位元：BigInt 與官方測資一致 0ms
+ ✓ tests/visualizations.test.ts > 各題視覺化的計算與官方測資一致 > 16 排名 0ms
+ ✓ tests/visualizations.test.ts > 教室資料 > 數學教室有 28 個單元，key 不重複，計算器不會丟出例外 2ms
+ ✓ tests/visualizations.test.ts > 教室資料 > Python 教室與錯誤中心資料完整 0ms
+ ✓ tests/pycore.test.ts > pyCore.run（與瀏覽器相同的 Pyodide 0.26.4 核心） > 一般輸出、stdin、乾淨命名空間 2ms
+ ✓ tests/pycore.test.ts > pyCore.run（與瀏覽器相同的 Pyodide 0.26.4 核心） > 語法錯誤、執行錯誤帶行號 1ms
+ ✓ tests/pycore.test.ts > pyCore.run（與瀏覽器相同的 Pyodide 0.26.4 核心） > 輸入不足 → EOFError；輸出過多 → output_limit 3ms
+ ✓ tests/pycore.test.ts > pyCore.run（與瀏覽器相同的 Pyodide 0.26.4 核心） > 封鎖 js / pyodide 模組 1ms
+ ✓ tests/pycore.test.ts > pyCore.check_power（第 06、07 題 AST 限制） > 偵測常見的完整次方寫法 1ms
+ ✓ tests/pycore.test.ts > pyCore.check_power（第 06、07 題 AST 限制） > 不誤判小常數次方與參考答案 2ms
+ ✓ tests/pycore.test.ts > pyCore.trace 真正逐行追蹤 > 記錄行號、變數變化、if 條件與輸出 1ms
+ ✓ tests/pycore.test.ts > pyCore.trace 真正逐行追蹤 > 函數呼叫與回傳（第 05 題） 4ms
+ ✓ tests/pycore.test.ts > pyCore.trace 真正逐行追蹤 > 超過步數上限會截斷 6ms
+ ✓ tests/pycore.test.ts > 所有參考程式在 Pyodide 中通過全部測資 > 第 01 題 4ms
+ ✓ tests/pycore.test.ts > 所有參考程式在 Pyodide 中通過全部測資 > 第 02 題 2ms
+ ✓ tests/pycore.test.ts > 所有參考程式在 Pyodide 中通過全部測資 > 第 03 題 1ms
+ ✓ tests/pycore.test.ts > 所有參考程式在 Pyodide 中通過全部測資 > 第 04 題 1ms
+ ✓ tests/pycore.test.ts > 所有參考程式在 Pyodide 中通過全部測資 > 第 05 題 2ms
+ ✓ tests/pycore.test.ts > 所有參考程式在 Pyodide 中通過全部測資 > 第 06 題 7ms
+ ✓ tests/pycore.test.ts > 所有參考程式在 Pyodide 中通過全部測資 > 第 07 題 2ms
+ ✓ tests/pycore.test.ts > 所有參考程式在 Pyodide 中通過全部測資 > 第 08 題 2ms
+ ✓ tests/pycore.test.ts > 所有參考程式在 Pyodide 中通過全部測資 > 第 09 題 1ms
+ ✓ tests/pycore.test.ts > 所有參考程式在 Pyodide 中通過全部測資 > 第 10 題 1ms
+ ✓ tests/pycore.test.ts > 所有參考程式在 Pyodide 中通過全部測資 > 第 11 題 1ms
+ ✓ tests/pycore.test.ts > 所有參考程式在 Pyodide 中通過全部測資 > 第 12 題 1ms
+ ✓ tests/pycore.test.ts > 所有參考程式在 Pyodide 中通過全部測資 > 第 13 題 3ms
+ ✓ tests/pycore.test.ts > 所有參考程式在 Pyodide 中通過全部測資 > 第 14 題 3ms
+ ✓ tests/pycore.test.ts > 所有參考程式在 Pyodide 中通過全部測資 > 第 15 題 2ms
+ ✓ tests/pycore.test.ts > 所有參考程式在 Pyodide 中通過全部測資 > 第 16 題 7ms
+ ✓ tests/pycore.test.ts > 常見錯誤：錯誤版本與修正版本真的有差異 > 第 01 題 6ms
+ ✓ tests/pycore.test.ts > 常見錯誤：錯誤版本與修正版本真的有差異 > 第 02 題 3ms
+ ✓ tests/pycore.test.ts > 常見錯誤：錯誤版本與修正版本真的有差異 > 第 03 題 2ms
+ ✓ tests/pycore.test.ts > 常見錯誤：錯誤版本與修正版本真的有差異 > 第 04 題 2ms
+ ✓ tests/pycore.test.ts > 常見錯誤：錯誤版本與修正版本真的有差異 > 第 05 題 2ms
+ ✓ tests/pycore.test.ts > 常見錯誤：錯誤版本與修正版本真的有差異 > 第 06 題 3ms
+ ✓ tests/pycore.test.ts > 常見錯誤：錯誤版本與修正版本真的有差異 > 第 07 題 3ms
+ ✓ tests/pycore.test.ts > 常見錯誤：錯誤版本與修正版本真的有差異 > 第 08 題 2ms
+ ✓ tests/pycore.test.ts > 常見錯誤：錯誤版本與修正版本真的有差異 > 第 09 題 2ms
+ ✓ tests/pycore.test.ts > 常見錯誤：錯誤版本與修正版本真的有差異 > 第 10 題 3ms
+ ✓ tests/pycore.test.ts > 常見錯誤：錯誤版本與修正版本真的有差異 > 第 11 題 2ms
+ ✓ tests/pycore.test.ts > 常見錯誤：錯誤版本與修正版本真的有差異 > 第 12 題 2ms
+ ✓ tests/pycore.test.ts > 常見錯誤：錯誤版本與修正版本真的有差異 > 第 13 題 3ms
+ ✓ tests/pycore.test.ts > 常見錯誤：錯誤版本與修正版本真的有差異 > 第 14 題 22ms
+ ✓ tests/pycore.test.ts > 常見錯誤：錯誤版本與修正版本真的有差異 > 第 15 題 5ms
+ ✓ tests/pycore.test.ts > 常見錯誤：錯誤版本與修正版本真的有差異 > 第 16 題 7ms
+ Test Files  6 passed (6)
+      Tests  99 passed (99)
+   Start at  09:40:09
+   Duration  1.16s (tests 81%, import 12%, transform 6%, worker 1%)
+```
+
+## 3. CPython 參考答案驗證：`npm run test:python`
+
+```text
+lesson01/alt_notebook.py          8/8 OK 
+lesson01/solution.py              8/8 OK 
+lesson02/alt_comprehension.py     8/8 OK 
+lesson02/solution.py              8/8 OK 
+lesson03/solution.py              9/9 OK 
+lesson04/alt_fstring.py           9/9 OK 
+lesson04/solution.py              9/9 OK 
+lesson05/alt_basic.py             9/9 OK 
+lesson05/solution.py              9/9 OK 
+lesson06/alt_math_log10.py        10/10 OK 
+lesson06/solution.py              10/10 OK 
+lesson07/alt_math_log2.py         10/10 OK 
+lesson07/solution.py              10/10 OK 
+lesson08/alt_slice.py             8/8 OK 
+lesson08/solution.py              8/8 OK 
+lesson09/solution.py              8/8 OK 
+lesson10/solution.py              8/8 OK 
+lesson11/solution.py              8/8 OK 
+lesson12/solution.py              8/8 OK 
+lesson13/alt_count.py             8/8 OK 
+lesson13/alt_counter.py           8/8 OK 
+lesson13/solution.py              8/8 OK 
+lesson14/alt_sort.py              8/8 OK 
+lesson14/solution.py              8/8 OK 
+lesson15/alt_advanced.py          8/8 OK 
+lesson15/solution.py              8/8 OK 
+lesson16/alt_bubble.py            8/8 OK 
+lesson16/alt_function_key.py      8/8 OK 
+lesson16/solution.py              8/8 OK 
+全部通過
+```
+
+## 4. Notebook 格式驗證：`npm run test:notebooks`（官方 nbformat 套件）
+
+```text
+✓ 01_single.ipynb：nbformat 4.5，4 個儲存格
+✓ 02_all_empty.ipynb：nbformat 4.5，49 個儲存格
+✓ 03_selected_13_16.ipynb：nbformat 4.5，13 個儲存格
+✓ 05_blank.ipynb：nbformat 4.5，5 個儲存格
+✓ 06_outputs.ipynb：nbformat 4.5，7 個儲存格
+✓ 07_error_output.ipynb：nbformat 4.5，4 個儲存格
+✓ 09_record.ipynb：nbformat 4.5，4 個儲存格
+✓ 10_unicode.ipynb：nbformat 4.5，4 個儲存格
+✓ 12_teacher.ipynb：nbformat 4.5，139 個儲存格
+
+共 9 個檔案，9 個通過驗證
+```
+
+## 5. 正式建置版本的瀏覽器驗收（`npm run build` + `npm run preview`）
+
+在 Claude 桌面版內建瀏覽器（Chromium）開啟 `http://localhost:4173`，對**正式建置版本**逐項操作。
+
+| 驗收項目 | 結果 | 實際操作方式 |
+|---|---|---|
+| 首頁正常顯示 | ✅ 通過 | 開啟首頁，進度卡片、16 題列表正常 |
+| 全部 16 題正常開啟 | ✅ 通過 | 以程式依序切換 16 題 × 10 個步驟與 16 個實作頁、加上 10 個主要頁面（共 186 個畫面），沒有任何 console 錯誤、沒有空白頁 |
+| 子頁面重新整理不會 404 | ✅ 通過 | 在 `#/practice/16`、`#/math-lab/pythagoras` 等頁面重新整理（HashRouter） |
+| 數學公式正常顯示 | ✅ 通過 | 數學教室與第 05 題頁面確認 KaTeX 元素已渲染 |
+| 排序動畫正常運作 | ✅ 通過 | 排序實驗室按「播放」，3 秒內由第 1 步前進到第 5 步 |
+| 3D 座標教學正常運作 | ✅ 通過 | 第 05 題載入 three.js，WebGL 畫布成功繪出兩點、三軸差與距離線（截圖確認） |
+| Python 可以真正執行 | ✅ 通過 | 第 01 題輸入程式並執行，得到正確圖案；NameError 顯示真正的 Traceback 與行號 |
+| 多行 input() 正常 | ✅ 通過 | 第 15、16 題（每行一筆資料）判題 8 / 8 通過 |
+| 自動判題正常 | ✅ 通過 | 第 01、15、16 題 Accepted 8 / 8；修改程式後顯示「判題結果已過期」 |
+| 無窮迴圈可以停止 | ✅ 通過 | `while True: pass` 於 5002 ms 顯示「執行超時（已強制停止）」，之後再執行其他程式正常（Worker 已重建） |
+| 學生作答可以儲存 | ✅ 通過 | 右上角顯示「已儲存」 |
+| 重新整理後仍保留作答 | ✅ 通過 | 重新整理後第 16 題程式與判題結果仍在 |
+| 可以下載有效的 .ipynb | ✅ 通過 | 攔截下載的 Blob 解析：nbformat 4.5、49 個儲存格、cell id 全部唯一；同樣產生方式的檔案已通過官方 nbformat 驗證（第 4 節） |
+| 可以匯入 Notebook 繼續作答 | ✅ 通過 | 匯入沒有本站 metadata 的 Notebook：只顯示「建議題號」需手動確認、不渲染其中的 HTML 輸出、不自動執行；匯入後判題通過 |
+| 中文檔名正常 | ✅ 通過 | 下載檔名為 `101_05_測試學生_期末練習_第16題.ipynb`（測試用假資料） |
+| 不會將教師答案混入學生作業 | ✅ 通過 | 下載內容的作答儲存格是學生程式，不含教師參考答案；單元測試另外逐題檢查 16 題參考答案都沒有出現在匯出檔中 |
+| 手機版面（375 px） | ✅ 通過 | 16 題互動工具與主要頁面沒有水平溢出 |
+| 自架 Pyodide（學校內網） | ✅ 通過 | 以 `VITE_PYODIDE_BASE=./pyodide/` 建置，確認程式指向本站 `./pyodide/`，並成功執行 Python |
+
+## 6. 尚未實際測試的項目（不列為已通過）
+
+| 項目 | 原因 |
+|---|---|
+| GitHub Pages 正式部署 | 老師已確認可公開，但專案尚未 Push 到 GitHub，`deploy.yml` 尚未實際執行 |
+| Safari、Firefox、手機實機瀏覽器 | 只在 Chromium 測試 |
+| 在 Jupyter／Google Colab 實際開啟匯出的 .ipynb | 只用官方 nbformat 套件驗證格式 |
+| Google Classroom 上傳 | 網站不提供上傳功能，由學生自行操作 |
+| 舊版 IIS、NAS 等內網伺服器 | 只用 `vite preview` 測試自架建置 |
+| 無障礙（螢幕報讀器）完整檢測 | 已加上 aria 標籤與文字標示（不只靠顏色），但未用螢幕報讀器實測 |

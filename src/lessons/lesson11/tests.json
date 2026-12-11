@@ -1,0 +1,58 @@
+[
+ {
+  "name": "原始範例",
+  "input": "6 3 106 102 104\n",
+  "expected": "101 103 105\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "邊界：M=0",
+  "input": "3 0\n",
+  "expected": "101 102 103\n",
+  "note": "沒有人歸還",
+  "hidden": false
+ },
+ {
+  "name": "只差一台",
+  "input": "5 4 101 102 103 105\n",
+  "expected": "104\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "N=1, M=0",
+  "input": "1 0\n",
+  "expected": "101\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "歸還順序打亂",
+  "input": "8 4 108 101 105 103\n",
+  "expected": "102 104 106 107\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "最大 N=30",
+  "input": "30 10 105 107 121 120 106 110 116 124 112 114\n",
+  "expected": "101 102 103 104 108 109 111 113 115 117 118 119 122 123 125 126 127 128 129 130\n",
+  "note": "",
+  "hidden": true
+ },
+ {
+  "name": "只剩最後一台",
+  "input": "4 3 101 102 103\n",
+  "expected": "104\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "只剩第一台",
+  "input": "4 3 104 103 102\n",
+  "expected": "101\n",
+  "note": "",
+  "hidden": true
+ }
+]

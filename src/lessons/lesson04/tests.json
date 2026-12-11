@@ -1,0 +1,65 @@
+[
+ {
+  "name": "原始範例",
+  "input": "987654321\n",
+  "expected": "[*****54321]\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "邊界：兩位數",
+  "input": "12\n",
+  "expected": "[********12]\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "一位數",
+  "input": "1\n",
+  "expected": "[*********1]\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "剛好五位",
+  "input": "12345\n",
+  "expected": "[*****12345]\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "六位數",
+  "input": "123456\n",
+  "expected": "[*****23456]\n",
+  "note": "只取最後五位",
+  "hidden": false
+ },
+ {
+  "name": "四位數",
+  "input": "9999\n",
+  "expected": "[******9999]\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "末五位含 0",
+  "input": "1000000\n",
+  "expected": "[*****00000]\n",
+  "note": "末五位是 00000",
+  "hidden": false
+ },
+ {
+  "name": "很長的數字",
+  "input": "31415926535897932384\n",
+  "expected": "[*****32384]\n",
+  "note": "",
+  "hidden": true
+ },
+ {
+  "name": "三位數",
+  "input": "100\n",
+  "expected": "[*******100]\n",
+  "note": "",
+  "hidden": true
+ }
+]

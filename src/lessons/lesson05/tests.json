@@ -1,0 +1,65 @@
+[
+ {
+  "name": "原始範例",
+  "input": "1 2 3 4 6 8\n",
+  "expected": "7.07\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "邊界：同一點",
+  "input": "1 2 3 1 2 3\n",
+  "expected": "0.00\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "只有 x 方向",
+  "input": "0 0 0 5 0 0\n",
+  "expected": "5.00\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "負座標",
+  "input": "-1 -2 -3 2 2 9\n",
+  "expected": "13.00\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "小數座標",
+  "input": "0.5 1.5 2.5 3.5 5.5 2.5\n",
+  "expected": "5.00\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "只有 z 方向",
+  "input": "0 0 -4 0 0 4\n",
+  "expected": "8.00\n",
+  "note": "不能忽略 z 軸",
+  "hidden": false
+ },
+ {
+  "name": "單位立方體對角線",
+  "input": "0 0 0 1 1 1\n",
+  "expected": "1.73\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "B 在 A 之前",
+  "input": "10 10 10 7 6 -2\n",
+  "expected": "13.00\n",
+  "note": "座標差是負數時，平方後仍為正",
+  "hidden": true
+ },
+ {
+  "name": "較大數值",
+  "input": "100 200 300 -100 -200 -300\n",
+  "expected": "748.33\n",
+  "note": "",
+  "hidden": true
+ }
+]

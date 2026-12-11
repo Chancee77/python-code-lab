@@ -1,0 +1,58 @@
+[
+ {
+  "name": "原始範例",
+  "input": "3\nJohn\nMary\nAmy\n",
+  "expected": "Amy\nJohn\nMary\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "最小 N=1",
+  "input": "1\nOskar\n",
+  "expected": "Oskar\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "第一個字母相同",
+  "input": "3\nAmy\nAnna\nAlice\n",
+  "expected": "Alice\nAmy\nAnna\n",
+  "note": "比較第二個字母",
+  "hidden": false
+ },
+ {
+  "name": "前綴",
+  "input": "3\nAnna\nAnn\nAn\n",
+  "expected": "An\nAnn\nAnna\n",
+  "note": "較短的前綴排前面",
+  "hidden": false
+ },
+ {
+  "name": "已排序",
+  "input": "3\nAdam\nBen\nCarl\n",
+  "expected": "Adam\nBen\nCarl\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "反向",
+  "input": "4\nZack\nYvonne\nXena\nWill\n",
+  "expected": "Will\nXena\nYvonne\nZack\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "重複姓名",
+  "input": "3\nLily\nEmma\nLily\n",
+  "expected": "Emma\nLily\nLily\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "30 人",
+  "input": "30\nZoe\nYuki\nXavier\nWill\nVictor\nUma\nTom\nSara\nRay\nQuinn\nPaul\nOlivia\nNick\nMia\nLeo\nKate\nJohn\nIvy\nHenry\nGrace\nFrank\nEva\nDavid\nCindy\nBob\nAmy\nAnn\nAnna\nAlice\nAl\n",
+  "expected": "Al\nAlice\nAmy\nAnn\nAnna\nBob\nCindy\nDavid\nEva\nFrank\nGrace\nHenry\nIvy\nJohn\nKate\nLeo\nMia\nNick\nOlivia\nPaul\nQuinn\nRay\nSara\nTom\nUma\nVictor\nWill\nXavier\nYuki\nZoe\n",
+  "note": "",
+  "hidden": true
+ }
+]

@@ -1,0 +1,72 @@
+[
+ {
+  "name": "原始範例",
+  "input": "5 12\n",
+  "expected": "28\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "邊界：2 的整數次方",
+  "input": "8 4\n",
+  "expected": "13\n",
+  "note": "8^4=2^12，需要 13 位元",
+  "hidden": false
+ },
+ {
+  "name": "a=1",
+  "input": "1 5000\n",
+  "expected": "1\n",
+  "note": "1 只需要 1 個位元",
+  "hidden": false
+ },
+ {
+  "name": "a=2, b=1",
+  "input": "2 1\n",
+  "expected": "2\n",
+  "note": "2 = 10₂",
+  "hidden": false
+ },
+ {
+  "name": "a=3, b=1",
+  "input": "3 1\n",
+  "expected": "2\n",
+  "note": "3 = 11₂",
+  "hidden": false
+ },
+ {
+  "name": "1024 的次方",
+  "input": "1024 3\n",
+  "expected": "31\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "最大值",
+  "input": "10000 10000\n",
+  "expected": "132878\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "4096 次方",
+  "input": "4096 10000\n",
+  "expected": "120001\n",
+  "note": "",
+  "hidden": true
+ },
+ {
+  "name": "一般",
+  "input": "7 999\n",
+  "expected": "2805\n",
+  "note": "",
+  "hidden": true
+ },
+ {
+  "name": "接近 2 的次方",
+  "input": "1023 2\n",
+  "expected": "20\n",
+  "note": "",
+  "hidden": true
+ }
+]

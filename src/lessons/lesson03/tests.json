@@ -1,0 +1,65 @@
+[
+ {
+  "name": "原始範例",
+  "input": "24*13\n",
+  "expected": "312\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "邊界：結果為負",
+  "input": "10-99\n",
+  "expected": "-89\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "加法",
+  "input": "45+37\n",
+  "expected": "82\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "減法結果為 0",
+  "input": "55-55\n",
+  "expected": "0\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "最大乘積",
+  "input": "99*99\n",
+  "expected": "9801\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "最小加法",
+  "input": "10+10\n",
+  "expected": "20\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "減法",
+  "input": "99-10\n",
+  "expected": "89\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "乘法",
+  "input": "12*10\n",
+  "expected": "120\n",
+  "note": "",
+  "hidden": true
+ },
+ {
+  "name": "加法最大",
+  "input": "99+99\n",
+  "expected": "198\n",
+  "note": "",
+  "hidden": true
+ }
+]

@@ -1,0 +1,77 @@
+import type { LessonContent, TestCase } from "../../types";
+import { L, E, single, tf, predict, fill, bug, order, mathq, flow } from "../helpers";
+import solution from "./solution.py?raw";
+import tests from "./tests.json";
+
+const lesson: LessonContent = {
+  id: "03",
+  plain: {
+    known: ["一個 5 個字元的算式，例如 24*13。"],
+    input: "一行字串 AA?BB。",
+    output: "一個整數：計算結果。",
+    rules: ["索引 0、1 是第一個數 AA。", "索引 2 是運算符號（+、- 或 *）。", "索引 3、4 是第二個數 BB。"],
+    easyToMiss: ["整個算式不能直接 int()。", "減法結果可能是負數（10-99=-89）。", "* 是乘法，不是次方（次方是 **）。", "不可以用 eval()。"],
+  },
+  scenario: { title: "簡易計算機的晶片", story: "計算機收到的是一串「文字」：'2','4','*','1','3'。晶片必須先把字元拆開、分辨哪些是數字哪些是符號，把數字文字轉成真正的數字，再依符號決定做加、減或乘。" },
+  inputDemo: { text: "24*13", pipeline: "expression", note: "整行是字串，用索引與切片取出各部分。" },
+  concepts: [
+    { label: "字串索引", to: "/python/index", kind: "python" },
+    { label: "字串切片", to: "/python/slice", kind: "python" },
+    { label: "int() 型態轉換", to: "/python/types", kind: "python" },
+    { label: "if / elif / else", to: "/python/elif-else", kind: "python" },
+    { label: "四則運算", to: "/python/arithmetic", kind: "python" },
+    { label: "數線與負數", to: "/math-lab/number-line", kind: "math" },
+  ],
+  algorithmSteps: ["讀入字串 s。", "a = int(s[:2])：前兩個字元轉成整數。", "op = s[2]：取出運算符號。", "b = int(s[3:])：最後兩個字元轉成整數。", "依 op 是 +、- 或 * 印出對應結果。"],
+  pseudocode: "讀入字串 s\na ← s 的第 0～1 個字元轉整數\nop ← s 的第 2 個字元\nb ← s 的第 3～4 個字元轉整數\n如果 op 是 + ：印出 a+b\n否則如果 op 是 - ：印出 a-b\n否則：印出 a×b",
+  flow: flow([
+    ["s", "start", "開始"], ["in", "io", "輸入字串 s", [1]], ["cut", "process", "a=s[:2], op=s[2], b=s[3:]", [3, 4, 5]],
+    ["d1", "decision", "op == '+' ？", [7]], ["p1", "io", "印出 a+b", [8], { col: 1, sameRow: true }],
+    ["d2", "decision", "op == '-' ？", [9]], ["p2", "io", "印出 a-b", [10], { col: 1, sameRow: true }],
+    ["p3", "io", "印出 a*b", [11, 12]], ["e", "end", "結束"],
+  ], [["s", "in"], ["in", "cut"], ["cut", "d1"], ["d1", "p1", "是"], ["d1", "d2", "否"], ["d2", "p2", "是"], ["d2", "p3", "否"], ["p3", "e"], ["p1", "e", "", "right"], ["p2", "e", "", "right"]]),
+  referenceCodes: [{ key: "main", label: "切片 + if/elif/else", description: "不使用 eval()，把字串拆開後自行判斷運算符號。", code: solution }],
+  lineExplanations: [
+    L(1, "讀入整行算式，strip() 去掉前後可能多出的空白或換行。", "input() 回傳字串；.strip() 去除頭尾空白。", "後面要用索引取字元，多餘空白會讓位置跑掉。",
+      "s 不存在。", "去掉 strip() 在一般測資仍正確，但輸入有多餘空白時切片會錯位。", "寫成 int(input()) → ValueError。", "s = '24*13'（字串，長度 5）。"),
+    L(3, "取出索引 0 到 1 的兩個字元並轉成整數 a。", "切片 s[:2]：從開頭到索引 2 之前（左含右不含）；int() 轉整數。", "前兩位是第一個數字。",
+      "a 不存在 → NameError。", "寫成 s[:1] 只取到 '2'；忘了 int() 會讓 a+b 變成字串相接。", "誤以為 s[:2] 包含索引 2。", "a = 24（int）。"),
+    L(4, "取出索引 2 的字元，就是運算符號。", "s[2]：用索引取單一字元，索引從 0 開始。", "要知道做哪一種運算。", "op 不存在。", "寫成 s[3] 會取到 '1'。", "以為第 3 個字元是 s[3]。", "op = '*'（字串）。"),
+    L(5, "取出索引 3 到最後的字元並轉成整數 b。", "s[3:]：從索引 3 到結尾。", "後兩位是第二個數字。", "b 不存在。", "寫成 s[2:] 會得到 '*13'，int() 會 ValueError。", "切片起點錯誤。", "b = 13。"),
+    L(7, "判斷符號是不是加號。", "== 比較兩個值是否相等；比較的對象是字串 \"+\"，要加引號。", "依符號選擇不同運算。", "所有情況都會走到其他分支。",
+      "寫成 op = \"+\" 是 SyntaxError（= 是指定）；寫成 op == + 也是 SyntaxError。", "= 與 == 混淆。", "op='*' → False。"),
+    L(8, "如果是加號，印出 a + b。", "print(運算式) 會先計算再印出。", "輸出結果。", "加法題沒有輸出。", "印成 print(\"a+b\") 會印出文字 a+b。", "把運算式放進引號。"),
+    L(9, "否則如果是減號。", "elif = else if，前面的條件不成立才檢查。", "第二種情況。", "減法會被當成乘法。", "寫成 if 也可以，但 elif 讓邏輯更清楚且只會選一條路。", "elif 縮排或冒號錯誤。", "op='*' → False。"),
+    L(10, "印出 a - b，可能是負數。", "減法。", "減法結果。", "減法題沒有輸出。", "寫成 b - a 正負相反。", "順序寫反。"),
+    L(11, "前面都不成立（題目保證只剩 *）。", "else 不需要條件。", "第三種情況。", "乘法題沒有輸出。", "改成 elif op == '*' 同樣正確。", "else 後面加條件會 SyntaxError。"),
+    L(12, "印出 a * b。", "* 是乘法；** 才是次方。", "乘法結果。", "乘法題沒有輸出。", "寫成 a ** b 會算 24 的 13 次方。", "乘法與次方混淆。", "24*13 = 312。"),
+  ],
+  advancedExplanation: "**切片規則：左含右不含**。`s[a:b]` 取索引 a 到 b−1。`s = '24*13'`：`s[:2]='24'`、`s[2]='*'`、`s[3:]='13'`。\n\n**為什麼不用 eval()？** `eval()` 會把任何字串當程式執行，如果輸入是惡意程式碼會很危險，也無法練習字串處理。本題的目標是練習切片與分支。\n\n**字串 + 字串**：`'24' + '13'` 得到 `'2413'`（接起來），所以一定要先 `int()` 轉換。",
+  commonErrors: [
+    E("直接對整個算式用 int()", "ValueError", 1, "s = int(input())\nprint(s)", solution, "int('24*13') 無法轉換，因為裡面有 *。", "把整個算式當成一個數字。", "先切片，再分別轉換數字的部分。"),
+    E("切片位置錯誤", "ValueError", 5, "s = input().strip()\n\na = int(s[:2])\nop = s[2]\nb = int(s[2:])\n\nif op == \"+\":\n    print(a + b)\nelif op == \"-\":\n    print(a - b)\nelse:\n    print(a * b)", solution,
+      "s[2:] 是 '*13'，含有符號，無法轉成整數。", "起點應是索引 3。", "畫出索引表 0 1 2 3 4 再寫切片。"),
+    E("= 與 == 混淆", "SyntaxError", 7, "s = input().strip()\n\na = int(s[:2])\nop = s[2]\nb = int(s[3:])\n\nif op = \"+\":\n    print(a + b)\nelif op == \"-\":\n    print(a - b)\nelse:\n    print(a * b)", solution,
+      "if 裡面要「比較」，應該用 ==。", "= 是指定。", "條件判斷一律用 ==、!=、<、>。"),
+    E("乘法與次方混淆", "邏輯錯誤", 12, "s = input().strip()\n\na = int(s[:2])\nop = s[2]\nb = int(s[3:])\n\nif op == \"+\":\n    print(a + b)\nelif op == \"-\":\n    print(a - b)\nelse:\n    print(a ** b)", solution,
+      "** 是次方，24**13 是天文數字。", "誤用運算子。", "記得：* 乘、** 次方。"),
+    E("輸出變數名稱而不是結果", "邏輯錯誤", 8, "s = input().strip()\n\na = int(s[:2])\nop = s[2]\nb = int(s[3:])\n\nif op == \"+\":\n    print(\"a+b\")\nelif op == \"-\":\n    print(\"a-b\")\nelse:\n    print(\"a*b\")", solution,
+      "加了引號就變成文字，會照字面印出。", "不了解字串與變數的差別。", "要印計算結果時不要加引號。", "45+37"),
+    E("忘記 int()，字串相接", "邏輯錯誤", 3, "s = input().strip()\n\na = s[:2]\nop = s[2]\nb = s[3:]\n\nif op == \"+\":\n    print(a + b)\nelif op == \"-\":\n    print(a - b)\nelse:\n    print(a * b)", solution,
+      "'45' + '37' 得到 '4537'；字串不能相減，會 TypeError。", "切片得到的仍是字串。", "切片後立刻 int()。", "45+37"),
+  ],
+  hints: ["算式固定 5 個字元：前兩個數字、中間符號、後兩個數字。", "需要字串切片 s[:2]、s[2]、s[3:]，int() 轉換，以及 if/elif/else。", "讀入 s → 取出 a、op、b → 判斷 op 決定運算 → 印出結果。", "s = input().strip()\na = int(s[____])\nop = s[__]\nb = int(s[____])\nif op == \"+\":\n    print(a + b)\nelif ________:\n    ...\nelse:\n    ..."],
+  quizzes: [
+    predict("q1", "s = '24*13'，s[:2] 是什麼？", "s = '24*13'\nprint(s[:2])", ["2", "24", "24*", "*"], 1, "索引 0、1 → '24'。"),
+    predict("q2", "下列程式輸出什麼？", "print('45' + '37')", ["82", "4537", "錯誤", "45 37"], 1, "字串的 + 是接起來。"),
+    tf("q3", "s[3:] 會包含索引 3 的字元。", true, "切片「左含右不含」，起點包含。"),
+    fill("q4", "取出運算符號：", "op = s[___]", ["2"], "第三個字元的索引是 2。"),
+    mathq("q5", "10 - 99 = ?", ["-89"], "結果是負數，int 可以表示負數。"),
+    bug("q6", "哪一行有語法錯誤？", "1  op = s[2]\n2  if op = '+':\n3      print(a + b)", ["第 1 行", "第 2 行", "第 3 行"], 1, "比較要用 ==。"),
+    single("q7", "為什麼本題不使用 eval()？", ["eval 比較慢", "eval 會執行任意程式碼、有安全風險，且無法練習切片", "Python 沒有 eval", "eval 不能算乘法"], 1, "eval 會把輸入當程式執行。"),
+  ],
+  starterCode: "s = input().strip()\n\na = int(s[:2])\nop = ____\nb = int(____)\n\nif op == \"+\":\n    print(a + b)\n# 請完成減法與乘法\n",
+  testCases: tests as TestCase[],
+  assignmentSettings: { defaultScore: 10 },
+};
+export default lesson;

@@ -1,0 +1,58 @@
+[
+ {
+  "name": "原始範例",
+  "input": "5 18 -3 9 9 2\n",
+  "expected": "2 9 9 -3 18\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "邊界：一個數",
+  "input": "1 -7\n",
+  "expected": "-7\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "兩個數",
+  "input": "2 1 2\n",
+  "expected": "2 1\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "已排序的資料",
+  "input": "4 1 2 3 4\n",
+  "expected": "4 3 2 1\n",
+  "note": "反轉≠排序",
+  "hidden": false
+ },
+ {
+  "name": "全部相同",
+  "input": "3 5 5 5\n",
+  "expected": "5 5 5\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "含 0 與負數",
+  "input": "6 0 -1 -2 3 0 7\n",
+  "expected": "7 0 3 -2 -1 0\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "最大 N=15",
+  "input": "15 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15\n",
+  "expected": "15 14 13 12 11 10 9 8 7 6 5 4 3 2 1\n",
+  "note": "",
+  "hidden": true
+ },
+ {
+  "name": "亂序",
+  "input": "7 42 -8 15 4 23 16 0\n",
+  "expected": "0 16 23 4 15 -8 42\n",
+  "note": "",
+  "hidden": true
+ }
+]

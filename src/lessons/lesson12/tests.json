@@ -1,0 +1,58 @@
+[
+ {
+  "name": "原始範例",
+  "input": "8 90 20 90 20 5 90 20 7\n",
+  "expected": "20 3\n",
+  "note": "90 與 20 並列，輸出較小的 20",
+  "hidden": false
+ },
+ {
+  "name": "邊界：並列",
+  "input": "4 9 2 9 2\n",
+  "expected": "2 2\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "一個商品",
+  "input": "1 100000000\n",
+  "expected": "100000000 1\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "沒有重複",
+  "input": "3 30 10 20\n",
+  "expected": "10 1\n",
+  "note": "全部 1 次，輸出最小編號",
+  "hidden": false
+ },
+ {
+  "name": "大編號",
+  "input": "5 99999999 1 99999999 2 99999999\n",
+  "expected": "99999999 3\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "最多不在最前",
+  "input": "6 7 8 8 9 9 9\n",
+  "expected": "9 3\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "三方並列",
+  "input": "6 50 40 30 30 40 50\n",
+  "expected": "30 2\n",
+  "note": "",
+  "hidden": true
+ },
+ {
+  "name": "最大 N=30",
+  "input": "30 44 44 22 44 33 11 55 33 44 22 22 44 33 33 11 33 33 22 11 22 55 55 44 33 44 33 44 22 44 22\n",
+  "expected": "44 9\n",
+  "note": "",
+  "hidden": true
+ }
+]

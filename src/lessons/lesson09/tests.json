@@ -1,0 +1,58 @@
+[
+ {
+  "name": "原始範例",
+  "input": "6 12 -2 8 -2 5 0\n",
+  "expected": "2 -2\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "邊界：全部相同",
+  "input": "3 5 5 5\n",
+  "expected": "1 5\n",
+  "note": "並列保留第一次",
+  "hidden": false
+ },
+ {
+  "name": "一個數",
+  "input": "1 30\n",
+  "expected": "1 30\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "最小在最後",
+  "input": "4 9 8 7 6\n",
+  "expected": "4 6\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "最小在最前",
+  "input": "4 -10 0 5 -3\n",
+  "expected": "1 -10\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "全部為負",
+  "input": "5 -1 -5 -3 -5 -2\n",
+  "expected": "2 -5\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "全部為正",
+  "input": "3 25 30 21\n",
+  "expected": "3 21\n",
+  "note": "初始值不能設成 0",
+  "hidden": false
+ },
+ {
+  "name": "最大 N=15",
+  "input": "15 31 -12 -17 7 7 21 22 -14 -3 25 -4 31 -3 13 -12\n",
+  "expected": "3 -17\n",
+  "note": "",
+  "hidden": true
+ }
+]

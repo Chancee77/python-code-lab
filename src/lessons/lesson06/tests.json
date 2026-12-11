@@ -1,0 +1,72 @@
+[
+ {
+  "name": "原始範例",
+  "input": "3 25\n",
+  "expected": "12\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "邊界：10 的整數次方",
+  "input": "10 3\n",
+  "expected": "4\n",
+  "note": "1000 有 4 位",
+  "hidden": false
+ },
+ {
+  "name": "a=1",
+  "input": "1 10000\n",
+  "expected": "1\n",
+  "note": "1 的任何次方都是 1",
+  "hidden": false
+ },
+ {
+  "name": "2 的 10 次方",
+  "input": "2 10\n",
+  "expected": "4\n",
+  "note": "1024 有 4 位",
+  "hidden": false
+ },
+ {
+  "name": "一次方",
+  "input": "9999 1\n",
+  "expected": "4\n",
+  "note": "",
+  "hidden": false
+ },
+ {
+  "name": "100 的 1 次方",
+  "input": "100 1\n",
+  "expected": "3\n",
+  "note": "臨界點 100",
+  "hidden": false
+ },
+ {
+  "name": "最大值",
+  "input": "10000 10000\n",
+  "expected": "40001\n",
+  "note": "10^40000 有 40001 位",
+  "hidden": false
+ },
+ {
+  "name": "一般",
+  "input": "7 1234\n",
+  "expected": "1043\n",
+  "note": "",
+  "hidden": true
+ },
+ {
+  "name": "接近臨界",
+  "input": "9 1\n",
+  "expected": "1\n",
+  "note": "",
+  "hidden": true
+ },
+ {
+  "name": "大底數大次方",
+  "input": "9999 10000\n",
+  "expected": "40000\n",
+  "note": "",
+  "hidden": true
+ }
+]
