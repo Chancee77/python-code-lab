@@ -46,3 +46,18 @@ body { @apply bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 a
 @layer base {
   .grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* 減少動態效果：使用者設定或系統偏好 */
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+/* 教師授課模式：隱藏導覽列、頁尾等不必要元件 */
+.presenting header.site-header, .presenting footer.site-footer, .presenting .hide-when-presenting { display: none !important; }
+.sl-cell { transition: transform 0.35s ease, background-color 0.2s, border-color 0.2s; }
+.sl-bar { transition: height 0.35s ease, background-color 0.2s; }
+.sl-row { transition: transform 0.5s ease; }
+
+/* 排序實驗室：教師暫時隱藏答案（僅畫面隱藏，不是保密） */
+.sl-hide-answers [data-hint-ui], .sl-hide-answers [data-answer-ui] { display: none !important; }
+/* 排序實驗室：投影放大 */
+.sl-big { font-size: 1.2rem; }
+.sl-big .cm-editor { font-size: 1.15rem; }

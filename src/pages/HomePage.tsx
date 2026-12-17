@@ -49,8 +49,8 @@ export default function HomePage() {
         <Card v={stats.passed} t="測資全部通過" color="#10b981" />
         <Card v={stats.assignedDone} total={stats.assigned} t="本次作業完成" color="#0ea5e9" />
       </section>
-      <section className="grid gap-3 md:grid-cols-4">
-        {[["/python", "Python 基礎教室", <Code2 key="a" size={18} />], ["/math-lab", "數學教室（28 個單元）", <Calculator key="b" size={18} />], ["/sorting-lab", "排序實驗室", <BarChart3 key="c" size={18} />], ["/errors", "錯誤診斷中心", <Bug key="d" size={18} />]].map(([to, label, icon]) => (
+      <section className="grid gap-3 md:grid-cols-5">
+        {[["/python", "Python 基礎教室", <Code2 key="a" size={18} />], ["/math-lab", "數學教室（28 個單元）", <Calculator key="b" size={18} />], ["/sort-lab", "排序視覺化實驗室（12 階段）", <BarChart3 key="c" size={18} />], ["/errors", "錯誤診斷中心", <Bug key="d" size={18} />], ["/sorting-lab", "排序快速實驗（舊版）", <BarChart3 key="e" size={18} />]].map(([to, label, icon]) => (
           <Link key={to as string} to={to as string} className="card flex items-center gap-2 !p-3 hover:border-blue-400">{icon}<span className="font-medium">{label}</span></Link>
         ))}
       </section>

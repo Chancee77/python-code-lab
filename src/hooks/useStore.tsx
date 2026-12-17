@@ -50,7 +50,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     document.documentElement.classList.toggle("dark", ui.theme === "dark");
     document.documentElement.style.setProperty("--projector-scale", String(ui.teacherMode ? ui.projectorScale : 1));
-  }, [ui.theme, ui.teacherMode, ui.projectorScale]);
+    document.documentElement.classList.toggle("reduce-motion", !!ui.reduceMotion);
+    document.documentElement.classList.toggle("presenting", !!ui.presenting);
+  }, [ui.theme, ui.teacherMode, ui.projectorScale, ui.reduceMotion, ui.presenting]);
 
   const flush = useCallback(async () => {
     if (timer.current) { clearTimeout(timer.current); timer.current = null; }

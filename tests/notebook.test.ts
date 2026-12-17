@@ -138,3 +138,33 @@ describe("Notebook 匯出（15 個情境）", () => {
     expect(parseNotebook("x".repeat(100), 50).ok).toBe(false);
   });
 });
+
+describe("排序實驗室：計數與排序實作 Notebook", () => {
+  const SORT = "Python計數與排序實作";
+  const four: LessonId[] = ["13", "14", "15", "16"];
+  it("預設檔名 班級_座號_姓名_Python計數與排序實作.ipynb", () => {
+    expect(notebookFileName(profile, SORT, "")).toBe("101_05_王小明_Python計數與排序實作.ipynb");
+  });
+  it("四題：含完整題目與學生程式，不含教師答案", async () => {
+    const all = await loadAllLessons();
+    const nb = buildStudentNotebook({ ...base, assignmentName: SORT, lessons: pick(four), progress: prog({ "16": { answerCode: "print(1)\n", codeUpdatedAt: 1 } }), kind: "selected" });
+    save("sort_four.ipynb", nb);
+    const text = JSON.stringify(nb);
+    expect(text).toContain(SORT);
+    for (const id of four) expect(text).toContain(LESSONS.find((l) => l.id === id)!.sourceId);
+    expect(codeCells(nb)).toHaveLength(4);
+    expect(codeCells(nb)[3].source.join("")).toBe("print(1)\n");
+    for (const id of four) expect(text).not.toContain(JSON.stringify(all.find((c) => c.id === id)!.referenceCodes[0].code).slice(1, -1));
+  });
+  it("空白版本：程式儲存格全空、不含任何作答", () => {
+    const nb = buildStudentNotebook({ ...base, assignmentName: SORT, lessons: pick(four), progress: prog({ "13": { answerCode: "print('secret')\n" } }), kind: "blank" });
+    save("sort_blank.ipynb", nb);
+    for (const c of codeCells(nb)) expect(c.source).toEqual([]);
+    expect(JSON.stringify(nb)).not.toContain("secret");
+  });
+  it("匯出後可以再匯入（題號對應正確）", () => {
+    const nb = buildStudentNotebook({ ...base, assignmentName: SORT, lessons: pick(["14"]), progress: prog({ "14": { answerCode: "print(2)\n", codeUpdatedAt: 1 } }), kind: "single" });
+    const r: any = parseNotebook(serializeNotebook(nb));
+    expect(JSON.stringify(r)).toContain("print(2)");
+  });
+});

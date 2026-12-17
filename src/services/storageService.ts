@@ -97,7 +97,7 @@ export const defaultAssignment: AssignmentSettings = {
 export const loadAssignment = () => lsGet<AssignmentSettings>("assignment", defaultAssignment);
 export const saveAssignment = (a: AssignmentSettings) => lsSet("assignment", a);
 
-export const defaultUi: UiSettings = { theme: "light", editorFontSize: 15, teacherMode: false, challengeMode: false, projectorScale: 1 };
+export const defaultUi: UiSettings = { theme: "light", editorFontSize: 15, teacherMode: false, challengeMode: false, projectorScale: 1, reduceMotion: false, presenting: false };
 export const loadUi = () => lsGet<UiSettings>("ui", defaultUi);
 export const saveUi = (u: UiSettings) => lsSet("ui", u);
 

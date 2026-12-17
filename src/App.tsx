@@ -13,6 +13,7 @@ const Profile = lazy(() => import("./pages/ProfilePage"));
 const MathLab = lazy(() => import("./pages/MathLabPage"));
 const PythonBasics = lazy(() => import("./pages/PythonBasicsPage"));
 const SortingLab = lazy(() => import("./pages/SortingLabPage"));
+const SortLab = lazy(() => import("./pages/SortLabPage"));
 const ErrorCenter = lazy(() => import("./pages/ErrorCenterPage"));
 const Teacher = lazy(() => import("./pages/TeacherPage"));
 const Lessons = lazy(() => import("./pages/LessonsPage"));
@@ -20,7 +21,7 @@ const About = lazy(() => import("./pages/AboutPage"));
 
 const NAV = [
   ["/home", "首頁"], ["/lessons", "16 題課程"], ["/python", "Python 教室"], ["/math-lab", "數學教室"],
-  ["/sorting-lab", "排序實驗室"], ["/errors", "錯誤診斷"], ["/assignment", "作業中心"],
+  ["/sort-lab", "排序視覺化實驗室"], ["/errors", "錯誤診斷"], ["/assignment", "作業中心"],
 ] as const;
 
 function Header() {
@@ -29,7 +30,7 @@ function Header() {
   const loc = useLocation();
   useEffect(() => setOpen(false), [loc.pathname]);
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-slate-950/90">
+    <header className="site-header sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-slate-950/90">
       <div className="mx-auto flex max-w-[1600px] items-center gap-3 px-3 py-2">
         <Link to="/home" className="flex items-center gap-2 font-bold"><span className="rounded-lg bg-blue-600 p-1.5 text-white"><Code2 size={18} /></span><span className="hidden sm:inline">Python Code Lab <span className="text-blue-600">2.0</span></span></Link>
         <nav className="ml-2 hidden items-center gap-1 lg:flex" aria-label="主選單">
@@ -75,7 +76,7 @@ export default function App() {
     <StoreProvider>
       <HashRouter>
         <Header />
-        <FirstVisit />
+        <div className="hide-when-presenting"><FirstVisit /></div>
         <main className="mx-auto max-w-[1600px] px-3 py-4">
           <Suspense fallback={<Loading />}>
             <Routes>
@@ -92,6 +93,9 @@ export default function App() {
               <Route path="/python" element={<PythonBasics />} />
               <Route path="/python/:key" element={<PythonBasics />} />
               <Route path="/sorting-lab" element={<SortingLab />} />
+              <Route path="/sort-lab" element={<SortLab />} />
+              <Route path="/sort-lab/problem/:id" element={<SortLab />} />
+              <Route path="/sort-lab/:stage" element={<SortLab />} />
               <Route path="/errors" element={<ErrorCenter />} />
               <Route path="/errors/:key" element={<ErrorCenter />} />
               <Route path="/teacher" element={<Teacher />} />
@@ -100,7 +104,7 @@ export default function App() {
             </Routes>
           </Suspense>
         </main>
-        <footer className="no-print mx-auto max-w-[1600px] px-3 pb-6 text-xs muted">
+        <footer className="site-footer no-print mx-auto max-w-[1600px] px-3 pb-6 text-xs muted">
           Python Code Lab 2.0・所有作答只存在你自己的瀏覽器；清除瀏覽器資料、使用無痕模式或換電腦都可能遺失進度，請定期到「作業中心」下載 Notebook 備份。・<Link className="underline" to="/about">安全與限制說明</Link>
         </footer>
       </HashRouter>

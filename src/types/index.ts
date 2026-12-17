@@ -223,6 +223,8 @@ export interface UiSettings {
   teacherMode: boolean;
   challengeMode: boolean;
   projectorScale: number;
+  reduceMotion?: boolean;   // 減少動態效果
+  presenting?: boolean;     // 教師授課：隱藏導覽列等元件
 }
 
 export interface ActivityItem { lessonId?: LessonId; path: string; label: string; at: number }
