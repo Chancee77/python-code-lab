@@ -1,3 +1,4 @@
+import { isTeacherUnlocked } from "../services/teacherAuth";
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { AssignmentSettings, LessonId, LessonProgress, StudentProfile, UiSettings } from "../types";
 import { LESSON_IDS } from "../lessons/catalog";
@@ -34,7 +35,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [saveError, setSaveError] = useState("");
   const [profile, setProfileState] = useState(S.loadProfile);
   const [assignment, setAssignmentState] = useState(S.loadAssignment);
-  const [ui, setUiState] = useState(S.loadUi);
+  // 教師模式需要在本分頁輸入過密碼才算開啟
+  const [ui, setUiState] = useState(() => { const u = S.loadUi(); return isTeacherUnlocked() ? u : { ...u, teacherMode: false }; });
   const dirty = useRef(new Set<LessonId>());
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const latest = useRef(progress);

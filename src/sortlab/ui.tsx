@@ -10,6 +10,7 @@ import { PyStatusPanel } from "../components/common/ui";
 import { Inline } from "../components/common/Rich";
 import type { RunResult } from "../types";
 import { useSortLab } from "./store";
+import { SOLUTIONS } from "./solutions";
 
 // ===== 顏色與狀態（顏色之外一定搭配文字或圖示） =====
 export const SL = {
@@ -229,6 +230,7 @@ export interface Task { id: string; prompt: string; starter: string; stdin?: str
 export function norm(s: string) { return s.replace(/\r\n/g, "\n").split("\n").map((l) => l.replace(/\s+$/, "")).join("\n").replace(/\n+$/, ""); }
 export function PracticeBox({ task, height = "160px" }: { task: Task; height?: string }) {
   const { lab, mark } = useSortLab();
+  const { ui } = useStore();
   const key = "task:" + task.id;
   const [code, setCode] = useState<string>(lab.code[key] ?? task.starter);
   const [r, setR] = useState<RunResult | null>(null);
@@ -251,6 +253,7 @@ export function PracticeBox({ task, height = "160px" }: { task: Task; height?: s
         <button className="btn btn-sm" onClick={() => { if (confirm("還原成一開始的程式？")) { save(task.starter); setR(null); } }}>還原</button>
         {task.hint && <button className="btn btn-sm" data-answer-ui onClick={() => setHint(!hint)}><Lightbulb size={12} />{hint ? "收起提示" : "看提示"}</button>}
       </div>
+      {ui.teacherMode && SOLUTIONS[task.id] && <details className="note-info" data-answer-ui><summary className="cursor-pointer text-sm font-semibold">🔑 教師：參考答案</summary><pre className="pre mt-1 text-xs">{SOLUTIONS[task.id]}</pre></details>}
       {hint && task.hint && <div className="note-warn" data-answer-ui><Inline text={task.hint} /></div>}
       <PyStatusPanel />
       {r && (

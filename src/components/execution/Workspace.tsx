@@ -109,7 +109,7 @@ export default function Workspace({ meta, content, mode }: { meta: LessonMeta; c
       {mode === "follow" && <div className="note-info">「跟著老師學」：這裡是教師參考程式的練習副本，可以修改、執行觀察。<strong>這裡的程式不會被放進作業 Notebook。</strong></div>}
       {mode === "guided" && <div className="note-info">「引導式練習」：把 ____ 換成正確的程式。這是練習區，與正式作業區分開；完成後可以按「複製到正式作業區」。</div>}
       {mode === "independent" && <div className="note-ok">「獨立實作」：這是<strong>正式作業區</strong>，只有這裡的程式會匯出到作業 Notebook。程式會自動儲存在你的瀏覽器中。</div>}
-      {showHints && <div className="card" data-hint-ui><Hints hints={content.hints} answer={ref} shown={Math.max(1, p.hintsShown)} onShow={(n) => update(meta.id, { hintsShown: n, viewedAnswer: p.viewedAnswer || n >= 5 })} /></div>}
+      {showHints && <div className="card" data-hint-ui><Hints allowAnswer={ui.teacherMode} hints={content.hints} answer={ref} shown={Math.max(1, p.hintsShown)} onShow={(n) => update(meta.id, { hintsShown: n, viewedAnswer: p.viewedAnswer || n >= 5 })} /></div>}
       <div className="grid gap-3 xl:grid-cols-[minmax(0,1fr)_380px]">
         <CodeEditor value={code} onChange={setCode} errorLine={errLine} height="420px" label={mode === "independent" ? "正式作業區（獨立實作）" : mode === "guided" ? "引導練習區" : "跟著老師學（練習副本）"} />
         <div className="space-y-2">
